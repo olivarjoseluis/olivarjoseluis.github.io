@@ -24,92 +24,20 @@
   <meta name="twitter:site" content="@olivarluisjose" />
   <meta name="twitter:creator" content="@olivarluisjose" />
 
-  <title>JOSE LUIS OLIVAR // FULL-STACK DEVELOPER</title>
+  <title>Jose Luis Olivar · Full-Stack Developer</title>
+  <meta name="description"
+    content="Diseño y construyo experiencias web pixel-perfect sobre el ecosistema Drupal y Next.js. 5+ años trabajando en remoto con equipos en España y LATAM." />
+  <meta name="theme-color" content="#F4F1EA" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
     rel="stylesheet" />
 
-  <script src="/image-slot.js"></script>
-
-  <style>
-    #loader {
-      position: fixed;
-      inset: 0;
-      background: #0A0A0A;
-      color: #F2EDE0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      gap: 24px;
-      z-index: 9999;
-      transition: transform 0.8s cubic-bezier(0.86, 0, 0.07, 1);
-    }
-
-    #loader.gone {
-      transform: translateY(-100%);
-    }
-
-    #loader .big {
-      font-family: "Archivo Black", "Helvetica Neue", sans-serif;
-      font-size: clamp(40px, 9vw, 100px);
-      line-height: 0.88;
-      text-transform: uppercase;
-      letter-spacing: -0.04em;
-    }
-
-    @media(min-width: 600px) {
-      #loader .big {
-        font-family: "Archivo Black", "Helvetica Neue", sans-serif;
-        font-size: clamp(80px, 18vw, 200px);
-        line-height: 0.88;
-        text-transform: uppercase;
-        letter-spacing: -0.04em;
-      }
-    }
-
-    #loader .bar {
-      width: 200px;
-      height: 2px;
-      background: rgba(242, 237, 224, 0.2);
-      overflow: hidden;
-    }
-
-    #loader .bar>i {
-      display: block;
-      height: 100%;
-      background: #FF2D00;
-      animation: ld 1.2s ease-out forwards;
-    }
-
-    #loader .mono-sm {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      letter-spacing: 0.02em;
-      text-transform: uppercase;
-    }
-
-    @keyframes ld {
-      from {
-        width: 0;
-      }
-
-      to {
-        width: 100%;
-      }
-    }
-  </style>
 </head>
 
 <body>
-  <div id="loader">
-    <div class="big">LOADING<span style="color:#FF2D00;">.</span></div>
-    <div class="bar"><i></i></div>
-    <div class="mono-sm">v.0.3.0 // CALI, CO</div>
-  </div>
 
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>

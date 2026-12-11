@@ -2,33 +2,23 @@ import { useLang } from '../../contexts/LangContext';
 import { IV } from '../shared/IV';
 import { AnimatedNum } from '../shared/AnimatedNum';
 
-const cardBg = ['bg-red', 'bg-paper', 'bg-yellow', 'bg-ink', 'bg-paper', 'bg-blue'];
-const cardFg = ['text-paper', 'text-ink', 'text-ink', 'text-paper', 'text-ink', 'text-paper'];
-
 export function Metrics() {
   const { t } = useLang();
   return (
-    <section id="metrics" className="py-20">
+    <section id="metrics" className="py-24">
       <div className="section-container">
         <IV>
-          <div className="flex items-baseline gap-4 mb-3 flex-wrap">
-            <span className="mono font-bold bg-ink text-paper px-[10px] py-[6px]">[02] METRICS</span>
-            <span className="mono text-ink">// WHY TEAMS PICK ME</span>
-          </div>
-          <h2 className="display text-[clamp(48px,9vw,140px)] mb-12">
-            {t.metrics.title}<span className="text-red">.</span>
-          </h2>
+          <p className="mono text-accent mb-4">{t.metrics.kicker}</p>
+          <h2 className="section-title mb-12 max-w-[720px]">{t.metrics.title}</h2>
         </IV>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-ink">
           {t.metrics.items.map((m, i) => (
             <IV key={i} delay={i * 60}>
-              <div className={`metric-card border-2 border-ink p-5 min-h-[240px] flex flex-col justify-between ${cardBg[i]} ${cardFg[i]}`}>
-                <span className="mono font-bold opacity-70">#{String(i + 1).padStart(2, '0')}</span>
-                <div className="display text-[clamp(36px,4vw,62px)] leading-[0.9]">
+              <div className="py-7 pr-6 border-b border-line flex flex-col gap-2.5 h-full">
+                <span className="font-display font-bold text-[clamp(36px,4vw,48px)] tracking-[-0.03em]">
                   <AnimatedNum value={m.value} prefix={m.prefix || ''} suffix={m.suffix || ''} />
-                </div>
-                <p className="text-xs leading-snug font-medium">{m.label}</p>
+                </span>
+                <span className="text-sm leading-normal text-muted">{m.label}</span>
               </div>
             </IV>
           ))}
