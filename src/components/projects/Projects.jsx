@@ -1,81 +1,76 @@
 import { useLang } from '../../contexts/LangContext';
 import { IV } from '../shared/IV';
+import DATA from '../../data';
 
-const tapeColors = ['var(--color-red)', 'var(--color-yellow)', 'var(--color-blue)', 'var(--color-red)', 'var(--color-yellow)', 'var(--color-blue)'];
-const tapeBg = ['bg-red', 'bg-yellow', 'bg-blue', 'bg-red', 'bg-yellow', 'bg-blue'];
-const tapeText = ['text-red', 'text-yellow', 'text-blue', 'text-red', 'text-yellow', 'text-blue'];
-const rotations = [-1.5, 1.2, -0.8, 1.6, -1.1, 0.9];
-const images = [
-  '/uploads/udla.png',
-  '/uploads/agora.png',
-  '/uploads/sherwin-williams.png',
-  '/uploads/nabiax.png',
-  '/uploads/kataplum.png',
-  '/uploads/campus-iker-casillas.png',
-];
+function Sparkle() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2l1.9 6.1L20 10l-6.1 1.9L12 18l-1.9-6.1L4 10l6.1-1.9z" />
+    </svg>
+  );
+}
 
 export function Projects() {
   const { t } = useLang();
+
+  const aiProjects = DATA.aiProjects.map((p, i) => ({ ...p, ...t.projects.ai[i] }));
+  const projects = DATA.projects.map((p, i) => ({ ...p, ...t.projects.items[i] }));
+
   return (
-    <section id="projects" className="py-24 bg-ink text-paper border-t-2 border-ink">
+    <section id="projects" className="py-24">
       <div className="section-container">
         <IV>
-          <span className="mono font-bold bg-red text-paper px-[10px] py-[6px]">[06] WORK</span>
-          <h2 className="display text-[clamp(32px,5vw,108px)] sm:text-[clamp(40px,7vw,110px)] mt-3 mb-12">
-            {t.projects.title}
-          </h2>
+          <p className="mono text-accent mb-4">{t.projects.kicker}</p>
+          <h2 className="section-title mb-5">{t.projects.title}</h2>
+          <p className="text-lg leading-relaxed text-muted max-w-[680px] mb-14">{t.projects.intro}</p>
         </IV>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 pt-5">
-          {t.projects.items.map((p, i) => (
-            <IV key={i} delay={i * 60}>
-              <article
-                className="proj-card relative bg-paper text-ink border-2 border-paper"
-                style={{
-                  '--card-rotation': `${rotations[i]}deg`,
-                  '--tape-color': tapeColors[i],
-                }}
+        <div className="flex items-center gap-3 flex-wrap mb-6">
+          <h3 className="font-display font-semibold text-2xl">{t.projects.recent}</h3>
+          <span className="inline-flex items-center gap-1.5 bg-ink text-paper rounded-full px-3 py-1.5 mono">
+            <Sparkle /> {t.projects.aiLabel}
+          </span>
+        </div>
+
+        <div className="grid gap-5 mb-20 grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">
+          {aiProjects.map((p, i) => (
+            <IV key={p.domain} delay={i * 70}>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="proj group flex flex-col h-full bg-white border border-line rounded-[20px] overflow-hidden hover:border-ink transition-colors"
               >
-                {/* Tape */}
-                <div
-                  className={`absolute -top-3 left-1/2 -translate-x-1/2 -rotate-3 w-[90px] h-[22px] opacity-95 z-[2] ${tapeBg[i]}`}
-                  style={{ borderLeft: '1px solid var(--ink-soft-2)', borderRight: '1px solid var(--ink-soft-2)' }}
-                />
-
-                {/* Screenshot */}
-                <div className="relative overflow-hidden border-b-2 border-ink" style={{ aspectRatio: '4 / 3' }}>
-                  {/* Real image underneath */}
-                  <image-slot
-                    id={`bru-proj-${i}`}
-                    shape="rect"
-                    src={images[i]}
-                    placeholder=""
-                    fit="cover"
-                    style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block', background: 'var(--gray)', border: 'none' }}
-                  />
-
-                  {/* Brutalist overlay — fades on hover to reveal screenshot */}
-                  <div className="proj-overlay absolute inset-0 z-[5] flex flex-col justify-between p-4 bg-ink text-paper">
-                    <div />
-                    <div>
-                      <p className={`mono font-bold mb-1.5 ${tapeText[i]}`}>{p.category}</p>
-                      <span className="display text-[clamp(20px,3vw,30px)] leading-tight">{p.client}</span>
-                    </div>
-                    <div className={`h-[3px] w-full ${tapeBg[i]}`} />
-                  </div>
-
-                  {/* Badge always on top */}
-                  <span className="mono absolute top-2.5 left-2.5 bg-paper text-ink px-2 py-1 font-bold z-10">
-                    #{String(i + 1).padStart(2, '0')}
+                <div className="relative aspect-[16/10] overflow-hidden bg-sand">
+                  <img src={p.img} alt={p.client} loading="lazy" className="proj-img w-full h-full object-cover object-top" />
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-ink text-paper rounded-full px-2.5 py-1 mono">
+                    <Sparkle /> {t.projects.aiShort}
                   </span>
                 </div>
+                <div className="p-5 flex flex-col gap-2 flex-1">
+                  <span className="mono text-muted-2">{p.category}</span>
+                  <h4 className="font-display font-semibold text-xl">{p.client}</h4>
+                  <p className="text-[15px] leading-relaxed text-muted flex-1">{p.description}</p>
+                  <span className="mono text-accent mt-2">{p.domain} ↗</span>
+                </div>
+              </a>
+            </IV>
+          ))}
+        </div>
 
-                {/* Info */}
-                <div className="p-[18px] border-t border-dashed border-[var(--ink-soft)]">
-                  <h3 className="display text-[24px] mb-1.5">{p.client}</h3>
-                  <p className={`mono font-bold mb-2.5 ${tapeText[i]}`}>{p.category}</p>
-                  <p className="text-sm leading-relaxed font-medium mb-3">{p.description}</p>
-                  <p className="mono font-bold pt-2.5 border-t border-ink">{p.tech}</p>
+        <h3 className="font-display font-semibold text-2xl mb-6">{t.projects.drupalTitle}</h3>
+        <div className="grid gap-5 grid-cols-[repeat(auto-fill,minmax(min(340px,100%),1fr))]">
+          {projects.map((p, i) => (
+            <IV key={p.client} delay={i * 70}>
+              <article className="proj flex flex-col h-full bg-white border border-line rounded-[20px] overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-sand">
+                  <img src={p.img} alt={p.client} loading="lazy" className="proj-img w-full h-full object-cover object-top" />
+                </div>
+                <div className="p-5 flex flex-col gap-2 flex-1">
+                  <span className="mono text-muted-2">{p.category}</span>
+                  <h4 className="font-display font-semibold text-xl">{p.client}</h4>
+                  <p className="text-[15px] leading-relaxed text-muted flex-1">{p.description}</p>
+                  <span className="mono text-ink mt-2">{p.tech}</span>
                 </div>
               </article>
             </IV>

@@ -1,98 +1,67 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useLang } from '../../contexts/LangContext';
 import { IV } from '../shared/IV';
-import { Sticker } from '../shared/Sticker';
 import DATA from '../../data';
+
+function caliTime() {
+  return new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Bogota', hour: '2-digit', minute: '2-digit' });
+}
 
 export function Contact() {
   const { t } = useLang();
-  const [time, setTime] = useState(() => new Date());
+  const [clock, setClock] = useState(caliTime);
 
   useEffect(() => {
-    const id = setInterval(() => setTime(new Date()), 1000);
+    const id = setInterval(() => setClock(caliTime()), 30000);
     return () => clearInterval(id);
   }, []);
 
-  const timeStr = time.toLocaleTimeString('en-US', { hour12: false, timeZone: 'America/Bogota' });
-
   const links = [
-    { label: 'EMAIL', value: t.contact.email, href: `mailto:${t.contact.email}` },
-    { label: 'WHATSAPP', value: t.contact.whatsapp, href: DATA.links.whatsapp },
-    { label: 'LINKEDIN', value: '/in/joseluisolivar', href: DATA.links.linkedin },
-    { label: 'GITHUB', value: '@olivarjoseluis', href: DATA.links.github },
+    { label: 'Email', value: DATA.email, href: DATA.links.email },
+    { label: 'WhatsApp', value: DATA.phone, href: DATA.links.whatsapp },
+    { label: 'LinkedIn', value: 'in/joseluisolivar', href: DATA.links.linkedin },
+    { label: 'GitHub', value: 'olivarjoseluis', href: DATA.links.github },
   ];
 
   return (
-    <section id="contact" className="pt-24 pb-10 bg-red text-paper border-t-2 border-ink">
-      <div className="section-container">
+    <section id="contact" className="bg-ink text-paper">
+      <div className="section-container pt-24 pb-10">
         <IV>
-          <span className="mono font-bold bg-ink text-paper px-[10px] py-[6px]">[08] CONTACT</span>
-        </IV>
-        <IV delay={100}>
-          <h2 className="display text-[clamp(64px,14vw,240px)] leading-[0.8] mt-4 mb-8">
-            LET'S<br />BUILD.
+          <p className="mono text-accent-soft mb-5">{t.contact.kicker}</p>
+          <h2 className="font-display font-bold text-[clamp(40px,6vw,84px)] leading-[1.02] tracking-[-0.035em] max-w-[960px] mb-6">
+            {t.contact.title}
           </h2>
-        </IV>
-        <IV delay={200}>
-          <p className="text-xl leading-relaxed font-medium max-w-[640px] mb-10">
-            {t.contact.title} {t.contact.body}
-          </p>
+          <p className="text-lg leading-relaxed text-on-dark max-w-[620px] mb-10">{t.contact.body}</p>
         </IV>
 
-        <IV delay={300}>
-          <div className="flex gap-4 flex-wrap mb-16">
-            <Sticker
-              as="a"
-              href={`mailto:${t.contact.email}`}
-              color="var(--ink)"
-              shadow="var(--paper)"
-              style={{ color: 'var(--paper)', fontSize: 14, padding: '20px 32px' }}
-            >
-              ✦ {t.contact.cta} →
-            </Sticker>
-            <Sticker
-              as="a"
-              href={DATA.links.whatsapp}
-              target="_blank"
-              color="var(--yellow)"
-              shadow="var(--ink)"
-              style={{ fontSize: 14, padding: '20px 32px' }}
-            >
-              {t.contact.whatsappCta} →
-            </Sticker>
+        <IV delay={100}>
+          <div className="flex gap-3 flex-wrap mb-16">
+            <a href={DATA.links.email} className="btn bg-accent-hi text-ink hover:bg-paper">{t.contact.cta} →</a>
+            <a href={DATA.links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn border border-on-dark-2 text-paper hover:bg-paper hover:text-ink">
+              {t.contact.whatsappCta}
+            </a>
           </div>
         </IV>
 
-        <IV delay={400}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 border-2 border-ink">
-            {links.map((c, i) => (
-              <a
-                key={i}
-                href={c.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="contact-link flex flex-col gap-1.5 p-5"
-              >
-                <span className="mono font-bold opacity-65">{c.label} ↗</span>
-                <span className="display text-[16px] sm:text-[18px]">{c.value}</span>
-              </a>
-            ))}
-          </div>
-        </IV>
-
-        {/* Footer bar */}
-        <div className="flex justify-between flex-wrap gap-4 mt-16 pt-5 border-t-2 border-ink">
-          <span className="mono font-bold">© {new Date().getFullYear()} · JOSE LUIS OLIVAR · DESIGNED & BUILT BY ME</span>
-          <span className="mono font-bold">CALI · {timeStr} GMT-5 ●</span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-line-dark">
+          {links.map((l) => (
+            <a
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith('http') ? '_blank' : undefined}
+              rel={l.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="py-6 pr-6 border-b border-line-dark flex flex-col gap-1.5 hover:text-accent-soft transition-colors"
+            >
+              <span className="mono text-on-dark-2">{l.label}</span>
+              <span className="font-medium break-all">{l.value}</span>
+            </a>
+          ))}
         </div>
 
-        {/* Big watermark */}
-        <IV delay={500}>
-          <div
-            className="display mt-10 text-[clamp(50px,12vw,180px)] sm:text-[clamp(100px,24vw,360px)] leading-[0.78]"
-            style={{ color: 'transparent', WebkitTextStroke: '2px var(--paper)' }}
-          >OLIVAR.</div>
-        </IV>
+        <footer className="flex justify-between flex-wrap gap-3 pt-8 mono text-on-dark-2">
+          <span>© {new Date().getFullYear()} {DATA.name}</span>
+          <span>Cali, Colombia · {clock} GMT-5</span>
+        </footer>
       </div>
     </section>
   );

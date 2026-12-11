@@ -1,116 +1,52 @@
 import { useLang } from '../../contexts/LangContext';
 import { IV } from '../shared/IV';
-import { Sticker } from '../shared/Sticker';
 
-/* Hero is intentionally full-width — no container */
 export function Hero() {
   const { t, lang } = useLang();
+  const cv = `/uploads/Jose_Luis_Olivar_CV${lang === 'es' ? '_ES' : ''}.pdf`;
+
   return (
-    <section id="top" className="pt-[80px] relative overflow-hidden">
-
-      {/* Top ticker bar */}
-      <div className="border-b-2 border-ink flex justify-between px-8 py-[10px] bg-ink text-paper">
-        <span className="mono">●●● PORTFOLIO/2026/Q2</span>
-        <span className="mono hidden sm:block">EST. 2019 // 5+ YRS REMOTE</span>
-        <span className="mono">CALI, CO → WORLDWIDE</span>
-      </div>
-
-      {/* Main hero content */}
-      <div className="px-8 pt-10">
-
-        {/* Tag row */}
-        <div className="flex justify-between items-start gap-8 mb-6 flex-wrap">
+    <section id="top">
+      <div className="section-container pt-16 md:pt-22 pb-16 md:pb-18 grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div className="flex flex-col gap-7">
           <IV>
-            <Sticker color="var(--red)" style={{ color: 'var(--paper)' }}>
-              <span>●</span> {t.hero.tag}
-            </Sticker>
-          </IV>
-          <IV delay={150}>
-            <span className="mono font-bold bg-ink text-paper px-3 py-2">FILE_001.HERO</span>
-          </IV>
-        </div>
-
-        {/* Big name */}
-        <div className="relative">
-          <IV>
-            <h1 className="display text-[clamp(80px,22vw,360px)] leading-[0.82] mt-4 break-words">
-              JOSE<br />LUIS<span className="text-red">.</span>
+            <h1 className="font-display font-bold text-[clamp(40px,5vw,68px)] leading-[1.02] tracking-[-0.035em]">
+              {t.hero.titleBefore} <span className="text-accent">pixel-perfect</span> {t.hero.titleAfter}
             </h1>
           </IV>
-          <IV delay={250}>
-            <div
-              className="display text-[clamp(48px,12vw,200px)] leading-[0.85] -mt-2 tracking-[-0.05em]"
-              style={{ color: 'transparent', WebkitTextStroke: '2px var(--ink)' }}
-            >OLIVAR</div>
+          <IV delay={100}>
+            <p className="text-[19px] leading-relaxed text-muted max-w-[560px]">{t.hero.blurb}</p>
           </IV>
-        </div>
-
-        {/* Sub-grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_360px] gap-10 mt-8 items-end">
-          <div>
-            <IV delay={300}>
-              <div className="border-y-2 border-ink py-4 flex justify-between items-center gap-4 flex-wrap">
-                <span className="display text-[clamp(24px,3vw,36px)]">FULL-STACK DEV</span>
-                <span className="mono font-bold bg-yellow px-[10px] py-[6px]">DRUPAL · NEXT.JS · TYPESCRIPT</span>
-              </div>
-            </IV>
-
-            <IV delay={400}>
-              <p className="mt-6 text-lg leading-relaxed font-medium max-w-[620px]">{t.hero.blurb}</p>
-            </IV>
-
-            <IV delay={500}>
-              <div className="mt-8 flex gap-4 flex-wrap">
-                <Sticker as="a" href="#contact" color="var(--ink)" style={{ color: 'var(--paper)', fontSize: 13, padding: '18px 28px' }}>
-                  ✦ {t.hero.cta_primary} →
-                </Sticker>
-                <Sticker
-                  as="a"
-                  href={`/uploads/Jose_Luis_Olivar_CV${lang === 'es' ? '_ES' : ''}.pdf`}
-                  target="_blank"
-                  style={{ fontSize: 13, padding: '18px 28px' }}
-                >
-                  ↓ {t.hero.cta_secondary}
-                </Sticker>
-              </div>
-            </IV>
-          </div>
-
-          {/* Photo card */}
-          <IV delay={350} className="hidden lg:block">
-            <div
-              className="border-2 border-ink bg-paper p-2 transition-transform duration-300 rotate-2 hover:rotate-0"
-              style={{ boxShadow: '10px 10px 0 0 var(--red)' }}
-            >
-              <image-slot
-                id="bru-portrait"
-                shape="rect"
-                src="/uploads/jose-luis-olivar.png"
-                placeholder=""
-                style={{ display: 'block', width: 320, height: 380, background: 'var(--gray)', border: '1px solid var(--ink)' }}
-              />
-              <div className="flex justify-between pt-[10px] pb-[2px] px-1 border-t border-ink mt-2">
-                <span className="mono font-bold">EXHIBIT.A</span>
-                <span className="mono">↑ DROP PHOTO</span>
-              </div>
+          <IV delay={200}>
+            <div className="flex gap-3 flex-wrap">
+              <a href="#contact" className="btn bg-ink text-paper hover:bg-accent hover:text-white">
+                {t.hero.cta_primary}
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              </a>
+              <a href={cv} target="_blank" rel="noopener noreferrer" className="btn border border-ink hover:bg-ink hover:text-paper">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 4v12M6 10l6 6 6-6M5 20h14" /></svg>
+                {t.hero.cta_secondary}
+              </a>
             </div>
           </IV>
         </div>
+
+        <IV delay={150} className="justify-self-center w-full max-w-[440px]">
+          <div className="relative">
+            <div className="aspect-[1/1.1] rounded-[28px] bg-sand-2 overflow-hidden flex items-end justify-center">
+              <img src="/uploads/jose-luis-olivar.png" alt={t.hero.portraitAlt} className="w-[92%] block" width="520" height="527" />
+            </div>
+            <div className="absolute left-3 sm:-left-5 bottom-8 bg-white rounded-2xl px-5 py-4 shadow-[0_12px_32px_rgba(17,17,17,0.12)] flex flex-col gap-1">
+              <span className="font-display font-bold text-[28px]">27+</span>
+              <span className="text-[13px] text-muted">{t.hero.badge}</span>
+            </div>
+          </div>
+        </IV>
       </div>
 
-      {/* ── Marquee — full-width, no container ── */}
-      <div className="mt-15 border-y-2 border-ink bg-yellow overflow-hidden py-4">
-        <div
-          className="flex gap-10 whitespace-nowrap w-fit"
-          style={{ animation: 'scroll 28s linear infinite' }}
-        >
-          {[...Array(3)].map((_, k) =>
-            ['DRUPAL 8 → 11', 'NEXT.JS / REACT', 'TYPESCRIPT', 'DRUPAL COMMERCE', 'HEADLESS ARCHITECTURE', 'ATOMIC DESIGN', 'PIXEL-PERFECT', '5+ YEARS REMOTE', '27+ PROJECTS'].map((it, i) => (
-              <span key={`${k}-${i}`} className="display text-[34px] inline-flex items-center gap-10">
-                {it} <span className="text-red">★</span>
-              </span>
-            ))
-          )}
+      <div className="border-y border-line">
+        <div className="section-container mono py-5 flex flex-wrap gap-x-8 gap-y-3 justify-between text-muted">
+          {t.hero.strip.map((s) => <span key={s}>{s}</span>)}
         </div>
       </div>
     </section>
