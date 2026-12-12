@@ -7,7 +7,7 @@ export function Stack() {
     <section id="stack" className="py-24">
       <div className="section-container">
         <IV>
-          <p className="mono text-accent mb-4">Stack</p>
+          <p className="mono kicker text-ink mb-4">Stack</p>
           <h2 className="section-title mb-12">{t.stack.title}</h2>
         </IV>
         <div className="border-b border-line">

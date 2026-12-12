@@ -20,7 +20,7 @@ export function Projects() {
     <section id="projects" className="py-24">
       <div className="section-container">
         <IV>
-          <p className="mono text-accent mb-4">{t.projects.kicker}</p>
+          <p className="mono kicker text-ink mb-4">{t.projects.kicker}</p>
           <h2 className="section-title mb-5">{t.projects.title}</h2>
           <p className="text-lg leading-relaxed text-muted max-w-[680px] mb-14">{t.projects.intro}</p>
         </IV>

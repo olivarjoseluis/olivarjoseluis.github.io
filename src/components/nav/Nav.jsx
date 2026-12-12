@@ -12,9 +12,9 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
-      <div className="section-container flex items-center justify-between gap-4 flex-wrap py-4">
+      <div className="section-container flex items-center justify-between gap-4 flex-wrap py-[22px]">
         <a href="#top" aria-label="Jose Luis Olivar, inicio" className="block">
-          <img src="/logo.svg" alt="Jose Luis Olivar" width="36" height="36" className="block" />
+          <img src="/logo.svg" alt="Jose Luis Olivar" width="44" height="44" className="block" />
         </a>
 
         <nav className="flex items-center gap-7 flex-wrap text-[15px] font-medium">

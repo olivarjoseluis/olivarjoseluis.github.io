@@ -7,7 +7,7 @@ export function Experience() {
     <section id="experience" className="bg-sand py-24">
       <div className="section-container">
         <IV>
-          <p className="mono text-accent mb-4">{t.experience.kicker}</p>
+          <p className="mono kicker text-ink mb-4">{t.experience.kicker}</p>
           <h2 className="section-title mb-12">{t.experience.title}</h2>
         </IV>
 

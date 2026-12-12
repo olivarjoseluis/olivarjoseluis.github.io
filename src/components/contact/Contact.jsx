@@ -27,7 +27,8 @@ export function Contact() {
     <section id="contact" className="bg-ink text-paper">
       <div className="section-container pt-24 pb-10">
         <IV>
-          <p className="mono text-accent-soft mb-5">{t.contact.kicker}</p>
+          <img src="/logo-claro.svg" alt="" width="72" height="72" className="block mb-8" />
+          <p className="mono text-on-dark-2 mb-5">{t.contact.kicker}</p>
           <h2 className="font-display font-bold text-[clamp(40px,6vw,84px)] leading-[1.02] tracking-[-0.035em] max-w-[960px] mb-6">
             {t.contact.title}
           </h2>

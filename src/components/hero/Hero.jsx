@@ -33,8 +33,10 @@ export function Hero() {
 
         <IV delay={150} className="justify-self-center w-full max-w-[440px]">
           <div className="relative">
-            <div className="aspect-[1/1.1] rounded-[28px] bg-sand-2 overflow-hidden flex items-end justify-center">
-              <img src="/uploads/jose-luis-olivar.png" alt={t.hero.portraitAlt} className="w-[92%] block" width="520" height="527" />
+            {/* Echoes the logo: dark square, olive dot at the golden-ratio point */}
+            <div className="relative aspect-square rounded-[32px] bg-ink overflow-hidden flex items-end justify-center">
+              <span aria-hidden="true" className="absolute left-[61.8%] top-[38.2%] w-[46%] aspect-square rounded-full bg-olive -translate-x-1/2 -translate-y-1/2" />
+              <img src="/uploads/jose-luis-olivar.png" alt={t.hero.portraitAlt} className="relative w-[86%] block" width="520" height="527" />
             </div>
             <div className="absolute left-3 sm:-left-5 bottom-8 bg-white rounded-2xl px-5 py-4 shadow-[0_12px_32px_rgba(17,17,17,0.12)] flex flex-col gap-1">
               <span className="font-display font-bold text-[28px]">27+</span>

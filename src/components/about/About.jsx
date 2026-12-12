@@ -8,7 +8,7 @@ export function About() {
     <section id="about" className="bg-ink text-paper">
       <div className="section-container py-24 grid grid-cols-1 lg:grid-cols-2 gap-16">
         <div className="flex flex-col gap-6">
-          <IV><p className="mono text-accent-soft">{t.about.kicker}</p></IV>
+          <IV><p className="mono kicker text-paper">{t.about.kicker}</p></IV>
           <IV delay={80}>
             <h2 className="font-display font-bold text-[clamp(32px,4vw,48px)] tracking-[-0.03em] leading-[1.08]">{t.about.title}</h2>
           </IV>

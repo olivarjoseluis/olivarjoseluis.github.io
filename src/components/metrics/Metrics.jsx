@@ -8,7 +8,7 @@ export function Metrics() {
     <section id="metrics" className="py-24">
       <div className="section-container">
         <IV>
-          <p className="mono text-accent mb-4">{t.metrics.kicker}</p>
+          <p className="mono kicker text-ink mb-4">{t.metrics.kicker}</p>
           <h2 className="section-title mb-12 max-w-[720px]">{t.metrics.title}</h2>
         </IV>
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 border-t border-ink">

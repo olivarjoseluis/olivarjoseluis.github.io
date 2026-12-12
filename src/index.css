@@ -1,23 +1,22 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette: cream ground, ink, one accent */
-  --color-paper: #F4F1EA;
+  /* Palette built from the logo: cool neutrals, ink, one olive accent */
+  --color-paper: #F6F6F4;
   --color-ink: #111111;
-  --color-accent: #C2340A;      /* accent text on light backgrounds (passes 4.5:1) */
+  --color-accent: #5A6838;      /* olive text on light backgrounds (5.6:1) */
   --color-olive: #7A8B4F;       /* brand color from the logo */
   --color-cta: #66753F;         /* CTA background, white text = 5.0:1 */
   --color-cta-hover: #556233;
-  --color-accent-hi: #FF5A1F;   /* accent surfaces on dark */
-  --color-accent-soft: #FF8A5C; /* accent text on dark backgrounds */
-  --color-line: #D9D3C5;
-  --color-line-dark: #3A3833;
-  --color-sand: #ECE7DC;
-  --color-sand-2: #E6DFD0;
-  --color-muted: #45413A;
-  --color-muted-2: #6B655A;
-  --color-on-dark: #CFC9BC;
-  --color-on-dark-2: #9C968A;
+    --color-accent-soft: #A9B87E; /* olive text on dark backgrounds (8.9:1) */
+  --color-line: #DCDCD6;
+  --color-line-dark: #2E2E2B;
+  --color-sand: #EDEDE8;
+  --color-sand-2: #E4E4DE;
+  --color-muted: #4A4A45;
+  --color-muted-2: #5C5C57;
+  --color-on-dark: #CFCFC8;
+  --color-on-dark-2: #A3A39C;
 
   /* Typefaces */
   --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -97,3 +96,7 @@
   .iv { opacity: 1; transform: none; transition: none; }
   .proj-img { transition: none; }
 }
+
+/* Section label: olive dot from the logo + mono text */
+.kicker { display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--color-olive); flex: none; }
