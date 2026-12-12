@@ -5,6 +5,7 @@
   --color-paper: #F4F1EA;
   --color-ink: #111111;
   --color-accent: #C2340A;      /* accent text on light backgrounds (passes 4.5:1) */
+  --color-olive: #7A8B4F;       /* brand color from the logo, used for CTAs (text #111 = 5.1:1) */
   --color-accent-hi: #FF5A1F;   /* accent surfaces on dark */
   --color-accent-soft: #FF8A5C; /* accent text on dark backgrounds */
   --color-line: #D9D3C5;

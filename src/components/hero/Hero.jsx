@@ -19,7 +19,7 @@ export function Hero() {
           </IV>
           <IV delay={200}>
             <div className="flex gap-3 flex-wrap">
-              <a href="#contact" className="btn bg-ink text-paper hover:bg-accent hover:text-white">
+              <a href="#contact" className="btn bg-olive text-ink hover:bg-ink hover:text-paper">
                 {t.hero.cta_primary}
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
               </a>

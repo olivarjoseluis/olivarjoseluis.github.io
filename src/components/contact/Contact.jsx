@@ -36,7 +36,7 @@ export function Contact() {
 
         <IV delay={100}>
           <div className="flex gap-3 flex-wrap mb-16">
-            <a href={DATA.links.email} className="btn bg-accent-hi text-ink hover:bg-paper">{t.contact.cta} →</a>
+            <a href={DATA.links.email} className="btn bg-olive text-ink hover:bg-paper">{t.contact.cta} →</a>
             <a href={DATA.links.whatsapp} target="_blank" rel="noopener noreferrer" className="btn border border-on-dark-2 text-paper hover:bg-paper hover:text-ink">
               {t.contact.whatsappCta}
             </a>
