@@ -14,7 +14,10 @@ export function Nav() {
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
       <div className="section-container flex items-center justify-between gap-4 flex-wrap py-[22px]">
         <a href="#top" aria-label="Jose Luis Olivar, inicio" className="block">
-          <img src="/logo.svg" alt="Jose Luis Olivar" width="44" height="44" className="block" />
+          <svg viewBox="0 0 140 140" width="44" height="44" aria-hidden="true" focusable="false" className="block">
+            <rect x="6" y="6" width="128" height="128" rx="10" fill="#111111" />
+            <circle cx="85.1" cy="54.9" r="12.8" fill="#7A8B4F" />
+          </svg>
         </a>
 
         <nav className="flex items-center gap-7 flex-wrap text-[15px] font-medium">
